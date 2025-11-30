@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ismingiz — Portfolio</title>
+  <meta name="description" content="Ismingizning shaxsiy portfolio sayti — loyihalar, kontaktlar va GitHub." />
+  <style>
+    /* Oddiy, zamonaviy va mobilga mos dizayn */
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#e6eef6;background:linear-gradient(180deg,var(--bg),#071022);-webkit-font-smoothing:antialiased}
+    .container{max-width:980px;margin:36px auto;padding:20px}
+
+    header{display:flex;align-items:center;gap:16px}
+    .avatar{width:86px;height:86px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:#021026;font-weight:700;font-size:28px}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin:6px 0 0}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+    @media(min-width:880px){.grid{grid-template-columns:2fr 1fr}}
+
+    .card{background:var(--card);padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .projects{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:640px){.projects{grid-template-columns:1fr 1fr}}
+
+    .project{padding:12px;border-radius:12px;background:linear-gradient(180deg,var(--glass),transparent);display:flex;gap:12px;align-items:center}
+    .thumb{width:78px;height:56px;border-radius:8px;background:#021026;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .project h4{margin:0;font-size:16px}
+    .project p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    aside .info{display:flex;flex-direction:column;gap:8px}
+    .btn{display:inline-block;padding:9px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021026;font-weight:700;text-decoration:none}
+
+    footer{margin:28px auto;max-width:980px;padding:12px;color:var(--muted);text-align:center}
+
+    /* Simple animation */
+    .fadein{opacity:0;transform:translateY(8px);animation:fadein .6s forwards}
+    @keyframes fadein{to{opacity:1;transform:none}}
+
+    .contact a{color:var(--accent);text-decoration:none}
+
+    /* Tiny project filters */
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px;color:var(--muted);cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+    .chip.active{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021026}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card fadein" style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="avatar">AA</div>
+        <div>
+          <h1 id="name">Ismingiz Familiyangiz</h1>
+          <p class="lead" id="role">Frontend dasturchi • Web & UI</p>
+          <p class="lead" style="font-size:13px;">Kichik bir bio: qiziqishingiz, texnologiyalaringiz va nima qilishingizni qisqacha yozing.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <a id="githubLink" class="btn" href="#" target="_blank">GitHub Profil</a>
+        <small style="color:var(--muted);font-size:13px">Joylashuv: Navoiy • Yoshi: 15</small>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <section class="card fadein">
+          <h2>Loyihalarim</h2>
+          <div class="filters" style="margin:10px 0 14px">
+            <div class="chip active" data-filter="all">Hammasi</div>
+            <div class="chip" data-filter="web">Web</div>
+            <div class="chip" data-filter="game">O'yin</div>
+            <div class="chip" data-filter="bot">Bot</div>
+          </div>
+
+          <div class="projects" id="projects">
+            <div class="project" data-type="web">
+              <div class="thumb">01</div>
+              <div>
+                <h4>Portfolio sayt</h4>
+                <p>GitHub Pages orqali joylangan portfolio — HTML/CSS/JS.</p>
+              </div>
+            </div>
+
+            <div class="project" data-type="game">
+              <div class="thumb">02</div>
+              <div>
+                <h4>Roblox mini-o'yin</h4>
+                <p>Roblox Studio-da yaratilgan o'yin. Interaktiv elementlar mavjud.</p>
+              </div>
+            </div>
+
+            <div class="project" data-type="bot">
+              <div class="thumb">03</div>
+              <div>
+                <h4>Telegram Bot</h4>
+                <p>Oddiy buyurtma qabul qiluvchi bot — Python + pyTelegramBotAPI.</p>
+              </div>
+            </div>
+
+            <div class="project" data-type="web">
+              <div class="thumb">04</div>
+              <div>
+                <h4>Online darslar sahifasi</h4>
+                <p>HTML/CSS bilan yaratilgan va mobilga mos.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card fadein" style="margin-top:14px">
+          <h2>Qanday ishlayman</h2>
+          <p style="color:var(--muted)">Men loyihalarni tez va toza kod bilan bajarganman. Har loyihada GitHub repo, demo sayti va qisqacha ta'rif bor.</p>
+          <ul style="color:var(--muted)">
+            <li>HTML, CSS, JavaScript</li>
+            <li>Git & GitHub</li>
+            <li>Roblox Studio yoki Unity (agar o'ynashni xohlasangiz)</li>
+            <li>Telegram botlar (Python)</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside>
+        <div class="card fadein">
+          <h3>Kontakt</h3>
+          <div class="info contact">
+            <div>Email: <a id="mailLink" href="#">gulhida050910@gmail.com</a></div>
+            <div>Telegram: <a id="tgLink" href="#">@username</a></div>
+            <div>GitHub: <a id="ghLinkInline" href="#">github.com/yourname</a></div>
+            <div style="margin-top:8px"><a class="btn" id="hireBtn" href="#">Buyurtma berish</a></div>
+          </div>
+        </div>
+
+        <div class="card fadein" style="margin-top:12px">
+          <h3>Tez ma'lumot</h3>
+          <p style="color:var(--muted)">Ta'lim: Maktab. Inglizcha: O'rtacha. Maqsad: Frontend bo'yicha kuchli portfoliyo va mijozlar.</p>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+
+  <footer>
+    © <span id="year"></span> Ismingiz. Sayt GitHub Pages orqali joylangan.
+  </footer>
+
+  <script>
+    // Dynamic small scripts to help quick edits
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Sample: user can edit this part quickly
+    const PROFILE = {
+      name: 'Bakhtiyorva Gulhida',
+      role: 'Frontend dasturchi • Web & UI',
+      email: 'gulhida050910@gmail.com',
+      telegram: '@username',
+      github: 'https://github.com/yourname'
+    }
+
+    document.getElementById('name').textContent = PROFILE.name
+    document.getElementById('role').textContent = PROFILE.role
+    document.getElementById('mailLink').href = 'mailto:' + PROFILE.email
+    document.getElementById('mailLink').textContent = PROFILE.email
+    document.getElementById('tgLink').href = 'https://t.me/' + PROFILE.telegram.replace('@','')
+    document.getElementById('tgLink').textContent = PROFILE.telegram
+    document.getElementById('githubLink').href = PROFILE.github
+    document.getElementById('ghLinkInline').href = PROFILE.github
+    document.getElementById('ghLinkInline').textContent = PROFILE.github.replace('https://','')
+    document.getElementById('hireBtn').onclick = () => { window.location.href = PROFILE.github }
+
+    // Simple project filter
+    document.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click',()=>{
+        document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'))
+        chip.classList.add('active')
+        const f = chip.dataset.filter
+        document.querySelectorAll('.project').forEach(p=>{
+          if(f==='all' || p.dataset.type===f) p.style.display='flex'; else p.style.display='none'
+        })
+      })
+    })
+  </script>
+</body>
+</html>
